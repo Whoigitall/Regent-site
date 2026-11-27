@@ -446,7 +446,7 @@ regent-control hook install hermes   <span class="dim"># or claude-code, codex</
       <p class="sub">Ask your agent to do each one. Each line shows what you should see and the answer code your agent gets.</p>
       <ol class="tries">
         <li><span class="do">Buy something small</span><span class="expect">Goes through, with a receipt.</span><span class="code">allow · rcp_…</span></li>
-        <li><span class="do">Buy something over your per-purchase limit</span><span class="expect">Refused before the shop or Stripe sees it.</span><span class="code">deny · MANDATE_LIMIT_EXCEEDED</span></li>
+        <li><span class="do">Buy something over your per-purchase limit</span><span class="expect">Refused before the shop or Stripe sees it. Above $100, the sandbox's own ceiling answers first.</span><span class="code">deny · MANDATE_LIMIT_EXCEEDED or SANDBOX_CEILING_EXCEEDED</span></li>
         <li><span class="do">Buy something above your allowance</span><span class="expect">Waits for you. Approve it, and the agent repeats the same request.</span><span class="code">ESCALATION_REQUIRED</span></li>
         <li><span class="do">Send the same purchase twice</span><span class="expect">One payment, not two.</span><span class="code">same decision_id</span></li>
         <li><span class="do">Revoke the agent mid-task</span><span class="expect">The next call is refused.</span><span class="code">AGENT_NOT_ACTIVE</span></li>
