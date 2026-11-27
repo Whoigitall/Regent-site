@@ -151,6 +151,18 @@ PRICING_LD = {
 }
 
 
+# The footer's one-line description, where a page says it differently from master.html
+# (27.11.2026). The pricing page is where a beta tester goes from /beta, so it tells the
+# beta's story: an agent spending within its owner's budget, approved with a passkey. The
+# other pages keep master's line. The build stops if the line is not found exactly once.
+FOOTER_LINE = re.compile(r'(<div style="max-width: 60ch; margin-bottom: 8px;">)[^<]*(</div>)')
+FOOTER_LINES = {
+    "pricing": "Authority for agents that spend. Your agent pays within the budget you approved "
+               "with your passkey. Anything above it waits for you. Every decision leaves a "
+               "signed receipt you can check without us.",
+}
+
+
 def faq_ld(view_html: str) -> dict | None:
     """FAQPage from the VISIBLE <details class="faq"> content only (§9.2)."""
     items = []
@@ -185,6 +197,11 @@ def main() -> None:
                 page = page.replace(blk, shown)
             else:
                 page = page.replace(blk, "")
+        # this page's own footer line, if it has one
+        if name in FOOTER_LINES:
+            page, n = FOOTER_LINE.subn(lambda m: m.group(1) + FOOTER_LINES[name] + m.group(2), page)
+            if n != 1:
+                sys.exit(f"footer line for {name}: found {n} times in master, expected once")
         # unique metadata
         page = re.sub(r"<title>.*?</title>", f"<title>{r['title']}</title>", page, count=1)
         page = re.sub(r'(<meta name="description" content=")[^"]*(">)', rf"\g<1>{r['desc']}\g<2>", page, count=1)
