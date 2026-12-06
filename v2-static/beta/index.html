@@ -329,17 +329,16 @@
           </div></summary>
           <div class="cbody">
           <span class="who">Support · billing · marketplaces</span>
-          <p>Your own Stripe connects after you go live: an identity check and a passkey, about five minutes. From then on every refund, charge, credit, coupon and payment link your agent attempts is decided against your limits first, and the Stripe key stays in Regent's vault. The agent never holds it.</p>
+          <p>Install the Regent app in your Stripe Dashboard: no key is created, copied or pasted, and removing the app ends Regent's access. Start in a Stripe sandbox or test mode, with no identity check. From then on every refund, charge, credit, coupon and payment link your agent attempts is decided against your limits first. The agent never holds a Stripe key.</p>
           <ol>
-            <li><a data-signup data-ph="beta_signup_clicked:stripe" href="https://web.regentprotocol.org/signup">Sign up</a> and confirm your email.</li>
-            <li>Verify your identity (a document and a selfie, about three minutes), then press <strong>Go live</strong> on the same screen. It is one-way.</li>
-            <li>Add a passkey in Settings: budgets and approvals are signed with it.</li>
-            <li>In Stripe: Developers → API keys → <strong>Create restricted key</strong>. Write: Payment Intents, Charges, Refunds, Transfers, Invoices, Webhook Endpoints. Read: Account information. Add Payment Links, Coupons or Credit notes only if your agent uses them: the key stays the outer wall.</li>
-            <li>In the console: Connect → Gateway → paste the <code>rk_…</code> key. Regent registers the webhooks itself.</li>
+            <li><a data-ph="beta_signup_clicked:stripe" href="https://web.regentprotocol.org/connect/stripe">Connect your Stripe account</a>, or install Regent from the <a href="https://marketplace.stripe.com/apps/regent">Stripe App Marketplace</a>. You do not need a Regent account first.</li>
+            <li>Stripe installs the app into whatever is open in your Dashboard: for a sandbox, switch to it first; for test mode, stay in your live account. Approve the permissions Stripe shows, and you come back to Regent connected.</li>
+            <li>Create your passkey when Regent asks: you sign in with it, and your budgets and approvals are signed with it.</li>
+            <li>For live mode: verify your identity once (a document and a selfie, about three minutes), then press <strong>Go live</strong>. It is one-way.</li>
             <li>Connect the agent with one of the boxes below, or point a Stripe agent at Regent instead of <code>mcp.stripe.com</code>:</li>
           </ol>
           <div class="snip"><pre id="p-stripe">claude mcp add --transport http stripe https://gw.regentprotocol.org/gw/mcp/stripe</pre><button class="copy" type="button" data-copy="p-stripe" data-ph="beta_prompt_copied:stripe">Copy</button></div>
-          <p class="tested">Tested by us in Stripe test mode: payment, payment link, refund, transfer to a seller and invoice, each closed by Stripe's own webhook. Before you go live the same tools run on Regent's Stripe test account. Platforms that pay sellers: see <a href="https://docs.regentprotocol.org/gateway/stripe">the Stripe page</a> for the extra permissions. Stripe App: <a href="https://marketplace.stripe.com/apps/regent">install Regent from the Stripe App Marketplace</a>, no key to paste.</p>
+          <p class="tested">Tested by us in Stripe test mode: payment, payment link, refund, transfer to a seller and invoice, each closed by Stripe's own webhook. Before you go live the same tools run on Regent's Stripe test account. Platforms that act inside their sellers' Stripe accounts paste a restricted key instead: see <a href="https://docs.regentprotocol.org/gateway/stripe">the Stripe page</a>.</p>
           </div>
         </details>
 
