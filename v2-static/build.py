@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
-BASE = "https://regentprotocol.org"
+BASE = "https://regentprotocol.tech"
 
 ROUTES = {
     "home": {
